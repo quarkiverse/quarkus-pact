@@ -15,7 +15,7 @@ import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
 import io.quarkiverse.pact.testapp.farm.alpaca.Alpaca;
 import io.quarkiverse.pact.testapp.farm.alpaca.AlpacaResource;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 
 @Provider("Farm")
 @PactFolder("pacts")
@@ -27,7 +27,7 @@ public class PactProviderTest {
     // Start unit test with the extension loaded
     // We also need to load in the pacts we will be using, since this extension changes the classloader of the test
     @RegisterExtension
-    static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+    static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
             .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class)
                     .addClasses(AlpacaResource.class, Alpaca.class)
                     .addAsResource(ClassLoader.getSystemClassLoader().getResource("pacts/knitter-farm.json"),
